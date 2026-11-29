@@ -1,3 +1,4 @@
+use std::collections::HashSet;
 use std::fs::File;
 use std::io::{self, BufRead, BufReader};
 use std::ops::RangeInclusive;
@@ -41,7 +42,22 @@ fn main() -> io::Result<()> {
             res += 1;
         }
     }
-    println!("{}", res);
+    println!("Part 1 rusult = {}", res);
+
+    // Прямой счет не подходит - слишком долго
+    //
+    // Часть 2. Найти количество всех id свежих продуктов.
+    let mut fresh_ids: HashSet<u64> = HashSet::new();
+    let mut range_number = 0;
+    for rng in ranges.into_iter() {
+        println!("Range number: {}.", range_number);
+        range_number += 1;
+        for num in rng.into_iter() {
+            fresh_ids.insert(num);
+        }
+    }
+
+    println!("Part 2 result = {}", fresh_ids.len());
 
     Ok(())
 }
